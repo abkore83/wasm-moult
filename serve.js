@@ -1,0 +1,6 @@
+/* tiny local server for browser runs: node serve.js <root> <port>; the page POSTs its result to /done, which is printed, then the server ends */
+const http=require('http'),fs=require('fs'),path=require('path'); const [,,root,port]=process.argv; const R=path.resolve(root);
+const T={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.wasm':'application/wasm','.json':'application/json'};
+http.createServer((q,s)=>{ if(q.method==='POST'){ let b=''; q.on('data',d=>b+=d).on('end',()=>{ s.end('ok'); if(q.url==='/log'){ let m=0; for(const p of fs.readdirSync('/proc')) if(/^\d+$/.test(p)) try{ const c=fs.readFileSync('/proc/'+p+'/cmdline','utf8'); if(/type=renderer|WebKitWebProcess/.test(c)) m=Math.max(m,+fs.readFileSync('/proc/'+p+'/status','utf8').match(/VmRSS:\s+(\d+)/)[1]/1024|0); }catch(e){} process.stdout.write(b+' '+m+' MB\n'); } else { process.stdout.write(b+'\n',()=>process.exit(0)); } }); return; }
+  const f=path.normalize(path.join(R,decodeURIComponent(q.url.split('?')[0]))); if(!f.startsWith(R)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){ s.statusCode=404; return s.end(); }
+  s.setHeader('content-type',T[path.extname(f)]||'application/octet-stream'); fs.createReadStream(f).pipe(s); }).listen(+port,'127.0.0.1');

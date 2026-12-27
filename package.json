@@ -1,0 +1,10 @@
+{
+  "name": "wasm-moult",
+  "version": "0.1.0",
+  "description": "Experimental: give a running WebAssembly program's unused memory back to the browser, without losing its state",
+  "main": "lib.js",
+  "files": ["lib.js", "LICENSE", "NOTICE", "README.md"],
+  "keywords": ["webassembly", "wasm", "memory"],
+  "author": "Abhishek Kore",
+  "license": "Apache-2.0"
+}
