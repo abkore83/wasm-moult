@@ -45,11 +45,9 @@ The demo (149 to 2 MB) is a best case. Real jobs gain less.
 
 One extra Python check runs only if you add the Pyodide `numpy` and `msgpack` wheels in a `wheels/` folder.
 
-Browser checks (all passed): Chromium 159, Firefox 153 ESR, WebKitGTK 2.52, and the demo with emulated Pixel 7, Galaxy S9+ and iPhone 14 screens (all on Chromium).
+Browser checks (all passed): Chromium 159, Firefox 153 ESR, WebKitGTK 2.52 (WebKit, the engine Safari uses), and the demo with emulated Pixel 7, Galaxy S9+ and iPhone 14 screens (all on Chromium).
 
-**Not tested:** real Safari, real phones, real users.
-
-
+**Not tested yet:** Apple's own Safari on a Mac or iPhone, real phones, real users.
 
 ## Licence
 

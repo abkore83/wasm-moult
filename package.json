@@ -5,6 +5,5 @@
   "main": "lib.js",
   "files": ["lib.js", "LICENSE", "NOTICE", "README.md"],
   "keywords": ["webassembly", "wasm", "memory"],
-  "author": "Abhishek Kore",
   "license": "Apache-2.0"
 }
