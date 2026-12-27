@@ -49,9 +49,7 @@ Browser checks (all passed): Chromium 159, Firefox 153 ESR, WebKitGTK 2.52, and 
 
 **Not tested:** real Safari, real phones, real users.
 
-## How it was built
 
-Built with the help of AI coding agents.
 
 ## Licence
 
